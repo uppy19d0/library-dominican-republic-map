@@ -82,11 +82,13 @@ npm install react react-dom dominican-republic-map
 | Svelte | `<dr-map>` | JSON attributes, DOM events, simple integration |
 | Angular | `<dr-map>` | Custom Elements with `CUSTOM_ELEMENTS_SCHEMA` |
 | HTML / Vanilla JS | `<dr-map>` | Static demos, dashboards, CMS pages |
+| Flutter | `DominicanRepublicMap` (Dart package in [`flutter/`](./flutter)) | Native Android, iOS, web and desktop apps, no WebView |
 
 Useful links:
 
 - [Getting started](./docs/getting-started.md)
 - [Framework guides](./docs/frameworks/README.md)
+- [Flutter guide](./docs/frameworks/flutter.md)
 - [API reference](./docs/api.md)
 - [API recipes](./docs/recipes.md)
 - [Theming](./docs/theming.md)
