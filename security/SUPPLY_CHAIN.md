@@ -16,4 +16,4 @@ Runtime: React/Web Component rendering with bundled SVG data. Custom GeoJSON is 
 
 The guard catches selected packaging mistakes; it does not establish complete secret detection, runtime safety or absence of unknown vulnerabilities. Validated package contents do not replace code review, dependency review or scanning. Legitimate filesystem/process capabilities remain visible and documented. Socket's package score includes adoption and dependency metrics in addition to alerts; no 100% score is promised. Inspect the exact published version after each release.
 
-Consumer guidance and source/license attribution are included in each package README. See SECURITY.md for reporting and SECURITY_REVIEW.md for prior assessment scope.
+Consumer guidance and source/license attribution are included in each package README. See [SECURITY.md](../SECURITY.md) for reporting and [REVIEW.md](./REVIEW.md) for prior assessment scope.

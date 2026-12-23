@@ -16,6 +16,8 @@ Configure Trusted Publishing on npm before relying on the workflow:
 
 The workflow uses OIDC through GitHub Actions, so it does not require a long-lived `NPM_TOKEN` secret. npm generates provenance automatically when the package is published through Trusted Publishing.
 
+After the first OIDC release succeeds, revoke the old npm automation token and remove the `NPM_TOKEN` GitHub secret if present, then verify the new version's provenance attestation on npm.
+
 ## Publishing a new version
 
 ```bash
@@ -24,11 +26,13 @@ git push origin main
 git push origin v$(node -p "require('./package.json').version")
 ```
 
-The workflow checks types, tests, builds, previews the npm package, and runs:
+The workflow checks that the Git tag exactly matches the package version, installs from the lockfile with lifecycle scripts disabled, verifies registry signatures and advisories, checks types, runs tests, builds, previews the npm package, and runs:
 
 ```bash
 npm publish --access public
 ```
+
+Use a new version and tag for any retry. Never replace a published version or move a published tag.
 
 ## Demo deployment
 
