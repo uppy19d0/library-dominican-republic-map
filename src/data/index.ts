@@ -49,10 +49,14 @@ export function normalizeProvinceSearch(value: string): string {
 
 export function findProvinceByName(name: string): Province | undefined {
   const needle = normalizeProvinceSearch(name);
-  return PROVINCES.find(
-    (province) =>
-      normalizeProvinceSearch(province.name) === needle ||
-      normalizeProvinceSearch(province.abbr) === needle ||
-      normalizeProvinceSearch(province.capital) === needle,
+  // Names win over capitals: "Santo Domingo" is a province and also the capital
+  // of the Distrito Nacional.
+  return (
+    PROVINCES.find((province) => normalizeProvinceSearch(province.name) === needle) ??
+    PROVINCES.find(
+      (province) =>
+        normalizeProvinceSearch(province.abbr) === needle ||
+        normalizeProvinceSearch(province.capital) === needle,
+    )
   );
 }

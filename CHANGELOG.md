@@ -5,6 +5,7 @@
 - Zoom buttons now zoom around the visible center instead of the top-left corner.
 - Panning is limited so the map can no longer be dragged out of view.
 - Keyboard tooltips and popups follow the province while zoomed and in custom-height containers.
+- `findProvinceByName("Santo Domingo")` returns the province (DO-32) instead of the Distrito Nacional.
 - `onPopupClose` fires once per close (it fired twice under React StrictMode).
 - Malformed Web Component attributes are reported and ignored instead of crashing the map; attribute values are no longer written to the console.
 - Unknown `focusedProvince` / marker `provinceId` values never resolve to inherited object properties.
