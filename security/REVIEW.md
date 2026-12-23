@@ -23,3 +23,9 @@ The maintainer profile is [luisaneuris60 on Socket](https://socket.dev/npm/user/
 [Socket documents](https://docs.socket.dev/docs/package-scores) that alerts, downloads, dependency counts and maintenance/popularity signals contribute to scores. A low score is not itself a vulnerability diagnosis. Filesystem access in a project-writing CLI or subprocess access in the Rust OOM collector serves the documented product function and must be evaluated in context.
 
 Repository changes do not retroactively modify immutable npm versions. The corrected version must be published through the configured trusted-publisher workflow and analyzed by Socket before claiming a package-score improvement. Check the npm owner's trusted publisher configuration; workflow source alone does not configure npm. Zero audit or SAST findings does not prove the absence of vulnerabilities. No downloads, reviews, maintenance history or scores are fabricated, and alerts are not suppressed to obtain 100%.
+
+## Follow-up: December 23, 2026
+
+- The example lockfiles pinned Vite 6.4.3, which is affected by CVE-2026-140097 (GHSA-p4f5-76q4-ffq7), and older `postcss`, `nanoid` and `devalue` releases with published advisories. The React example also set `server.host: true`, the network exposure that advisory requires. Ranges were raised, the exposure removed and stale lockfiles dropped. Published packages never contained the examples.
+- CI only audited the root dependency graph, so this was not detected. It now resolves and audits every example.
+- `npm audit` could not reach the registry from the environment used for this follow-up; the result must be confirmed by CI.

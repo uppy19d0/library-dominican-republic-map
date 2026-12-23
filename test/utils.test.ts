@@ -39,6 +39,8 @@ describe("province dataset", () => {
   it("normalizes accents and repeated whitespace in province searches", () => {
     assert.equal(findProvinceByName("san jose  de ocoa")?.id, "DO-31");
     assert.equal(findProvinceByName("dajabon")?.id, "DO-05");
+    assert.equal(findProvinceByName("santo domingo")?.id, "DO-32");
+    assert.equal(findProvinceByName("azua de compostela")?.id, "DO-02");
     assert.equal(findProvinceByName("san francisco de macoris")?.id, "DO-06");
     assert.equal(normalizeProvinceSearch("  El\u00edas   Pi\u00f1a "), "elias pina");
   });

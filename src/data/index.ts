@@ -19,6 +19,14 @@ export const REGIONS = Array.from(
   new Set(PROVINCES.map((province) => province.region)),
 ).sort();
 
+/** Own-property lookup for ids that come from callers (attributes, JSON). */
+export function lookupProvince(id: unknown): Province | undefined {
+  return typeof id === "string" &&
+    Object.prototype.hasOwnProperty.call(PROVINCE_BY_ID, id)
+    ? PROVINCE_BY_ID[id as ProvinceId]
+    : undefined;
+}
+
 export function getProvince(id: ProvinceId): Province {
   return PROVINCE_BY_ID[id];
 }
@@ -41,10 +49,14 @@ export function normalizeProvinceSearch(value: string): string {
 
 export function findProvinceByName(name: string): Province | undefined {
   const needle = normalizeProvinceSearch(name);
-  return PROVINCES.find(
-    (province) =>
-      normalizeProvinceSearch(province.name) === needle ||
-      normalizeProvinceSearch(province.abbr) === needle ||
-      normalizeProvinceSearch(province.capital) === needle,
+  // Names win over capitals: "Santo Domingo" is a province and also the capital
+  // of the Distrito Nacional.
+  return (
+    PROVINCES.find((province) => normalizeProvinceSearch(province.name) === needle) ??
+    PROVINCES.find(
+      (province) =>
+        normalizeProvinceSearch(province.abbr) === needle ||
+        normalizeProvinceSearch(province.capital) === needle,
+    )
   );
 }

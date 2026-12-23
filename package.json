@@ -1,6 +1,6 @@
 {
   "name": "dominican-republic-map",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "Interactive, touch-friendly Dominican Republic SVG map for React and Web Components (Vue, Svelte, Angular, vanilla).",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -36,9 +36,7 @@
     "NOTICE",
     "CHANGELOG.md",
     "SECURITY.md",
-    "CONTRIBUTING.md",
-    "CODE_OF_CONDUCT.md",
-    "docs"
+    "docs/**/*.md"
   ],
   "sideEffects": [
     "**/*.css",
@@ -47,7 +45,7 @@
     "./dist/element.cjs"
   ],
   "scripts": {
-    "build": "tsup && node scripts/copy-css.js && node scripts/verify-ssr.mjs && node scripts/build-preview.mjs",
+    "build": "tsup && tsc -p tsconfig.dts.json && node scripts/copy-css.js && node scripts/verify-ssr.mjs && node scripts/build-preview.mjs",
     "dev": "tsup --watch",
     "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
@@ -56,7 +54,7 @@
     "example:vue": "npm --prefix examples/vue run dev",
     "example:svelte": "npm --prefix examples/svelte run dev",
     "example:vanilla": "npm --prefix examples/vanilla run dev",
-    "demo": "npx --yes serve examples/standalone -p 4173",
+    "demo": "npm run build && esbuild --servedir=docs/demo --serve=127.0.0.1:4173",
     "test:ssr": "node scripts/verify-ssr.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
@@ -68,12 +66,13 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
+    "@typescript/typescript6": "^6.0.2",
+    "esbuild": "0.28.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tsup": "^9.0.0",
     "tsx": "^4.23.0",
-    "typescript": "^7.0.2",
-    "esbuild": "0.28.2"
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "esbuild": "0.28.2"

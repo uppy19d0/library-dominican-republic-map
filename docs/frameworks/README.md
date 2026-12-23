@@ -14,7 +14,8 @@ Si estas empezando, lee primero [Getting started](../getting-started.md).
 - [Svelte](./svelte.md)
 - [Angular](./angular.md)
 - [Vanilla JS](./vanilla.md)
-- [Flutter](./flutter.md) (native Dart package, not a Web Component)
+
+Versiones nativas, en repositorios separados: [React Native](https://github.com/uppy19d0/react-native-dominican-republic-map) y [Flutter](https://github.com/uppy19d0/flutter-dominican-republic-map).
 
 ## Eventos del Web Component
 

@@ -1,8 +1,31 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
-- Add a native Flutter package in `flutter/` (`dominican_republic_map`) with selection modes, choropleth data, color overrides, markers and zoom. Its province data is generated from `src/data/provinces.json`; `node scripts/generate-flutter-data.mjs --check` guards against drift.
+- New `theme` prop (`"light" | "dark"`) on the React component and a `theme`
+  attribute on the web component. The palette lives entirely in CSS variables
+  with a dark preset; province, marker and municipality default fills/strokes
+  are theme-aware, so dark mode is readable out of the box. Developer colors
+  (`colors`, `defaultFill`, per-province `data[id].fill`, `colorScale`) always
+  win; usability and layout are unchanged.
+- Named palettes: `MAP_PALETTES` (blue, teal, green, amber, rose, purple,
+  indigo, slate) selectable via the new `palette` prop / attribute.
+- `colorByRegion(regionColors)` builds per-province fills from a region → color
+  map, using the `region` field of `PROVINCES`.
+- The zoom controls are grouped into one pill with hairline dividers.
+- Build: declarations are generated with `tsc` (the pinned TypeScript 7 is not
+  compatible with rollup-plugin-dts), so the package builds and publishes again.
+- Zoom buttons now zoom around the visible center instead of the top-left corner.
+- Panning is limited so the map can no longer be dragged out of view.
+- Keyboard tooltips and popups follow the province while zoomed and in custom-height containers.
+- `findProvinceByName("Santo Domingo")` returns the province (DO-32) instead of the Distrito Nacional.
+- `onPopupClose` fires once per close (it fired twice under React StrictMode).
+- Malformed Web Component attributes are reported and ignored instead of crashing the map; attribute values are no longer written to the console.
+- Unknown `focusedProvince` / marker `provinceId` values never resolve to inherited object properties.
+- Security: examples require Vite 6.4.6 or later (CVE-2026-140097) and the React example no longer exposes its dev server to the network. CI audits example dependencies.
+- Smaller npm package: source maps, demo files and images are no longer published.
+- Remove the duplicated standalone demo and an unused screenshot.
+- The Flutter package moved to its own repository; React Native gets a separate package too. `src/data/provinces.json` remains the source of their geometry.
 
 ## 1.4.2
 

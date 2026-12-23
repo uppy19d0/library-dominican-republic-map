@@ -82,13 +82,13 @@ npm install react react-dom dominican-republic-map
 | Svelte | `<dr-map>` | JSON attributes, DOM events, simple integration |
 | Angular | `<dr-map>` | Custom Elements with `CUSTOM_ELEMENTS_SCHEMA` |
 | HTML / Vanilla JS | `<dr-map>` | Static demos, dashboards, CMS pages |
-| Flutter | `DominicanRepublicMap` (Dart package in [`flutter/`](./flutter)) | Native Android, iOS, web and desktop apps, no WebView |
+
+Native mobile versions live in their own repositories and release independently: [React Native](https://github.com/uppy19d0/react-native-dominican-republic-map) and [Flutter](https://github.com/uppy19d0/flutter-dominican-republic-map). `src/data/provinces.json` here is the source of their province geometry.
 
 Useful links:
 
 - [Getting started](./docs/getting-started.md)
 - [Framework guides](./docs/frameworks/README.md)
-- [Flutter guide](./docs/frameworks/flutter.md)
 - [API reference](./docs/api.md)
 - [API recipes](./docs/recipes.md)
 - [Theming](./docs/theming.md)
@@ -230,10 +230,37 @@ export class AppComponent {
 
 NgModule apps can add `CUSTOM_ELEMENTS_SCHEMA` to the module instead. See [docs/frameworks/angular.md](./docs/frameworks/angular.md).
 
+## Theming & colors
+
+Light by default; opt into dark, pick a named palette, or color by region. The
+developer always has the last word on colors (all or some provinces).
+
+```tsx
+// Dark theme + a named palette
+<DominicanRepublicMap theme="dark" palette="amber" data={data} />
+
+// One fixed color for the whole map
+<DominicanRepublicMap defaultFill="#eab308" />
+
+// Per province
+<DominicanRepublicMap data={{ "DO-25": { fill: "#ef4444" } }} />
+
+// By region (Cibao Norte, Ozama, …)
+import { colorByRegion } from "dominican-republic-map";
+<DominicanRepublicMap data={colorByRegion({ "Cibao Norte": "#2563eb", "Ozama": "#f59e0b" })} />
+```
+
+Web Component: `<dominican-republic-map theme="dark" palette="teal"></dominican-republic-map>`.
+Built-in palettes (`MAP_PALETTES`): `blue`, `teal`, `green`, `amber`, `rose`,
+`purple`, `indigo`, `slate`. Fine-tune any token with the `colors` prop or the
+`--rd-map-*` CSS variables (a `[data-theme="dark"]` preset is included).
+
 ## Common Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `theme` | `"light" \| "dark"` | `"light"` | Built-in light/dark palette (CSS variables) |
+| `palette` | `PaletteName \| string[]` | - | Named or custom choropleth scale |
 | `data` | `ProvinceData` | - | Values and styles per province |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior |
 | `selectedProvinces` | `ProvinceId[]` | - | Controlled selected provinces |
@@ -289,7 +316,6 @@ payload?.mainMunicipality.name; // Santo Domingo Este
 ```
 
 React and Web Component province events also include `municipalities` and `mainMunicipality`.
-```
 
 The React and Web Component entry points are safe to import during Node.js
 server rendering. Registering `<dr-map>` remains a browser-only operation.

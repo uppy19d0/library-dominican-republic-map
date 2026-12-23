@@ -1,5 +1,6 @@
 import { GeoJsonTerritoryMap } from './components/GeoJsonTerritoryMap';
 import { parseTerritoryGeoJson, type CustomTerritory } from './data/territory-geojson';
+import type { PaletteName } from './utils/palettes';
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { DominicanRepublicMap } from "./components/DominicanRepublicMap";
@@ -61,6 +62,8 @@ export interface DominicanRepublicMapElementEventMap {
 
 const OBSERVED_ATTRIBUTES = [
   "aria-label",
+  "theme",
+  "palette",
   "width",
   "height",
   "selection-mode",
@@ -114,14 +117,34 @@ function parseNumber(value: string | null): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function parseJson<T>(value: string | null): T | undefined {
+/**
+ * Parse a JSON attribute and check its outer shape. A malformed attribute is
+ * reported and ignored instead of crashing the whole map. Only the attribute
+ * name is logged: values may hold application data.
+ */
+function parseJsonAttribute<T>(
+  element: HTMLElement,
+  name: string,
+  shape: "array" | "object",
+): T | undefined {
+  const value = element.getAttribute(name);
   if (!value) return undefined;
+  let parsed: unknown;
   try {
-    return JSON.parse(value) as T;
-  } catch (error) {
-    console.error("[dr-map] Invalid JSON attribute value:", value, error);
+    parsed = JSON.parse(value);
+  } catch {
+    console.error(`[dr-map] Attribute "${name}" is not valid JSON.`);
     return undefined;
   }
+  if (parsed === null) return undefined;
+  const valid = shape === "array"
+    ? Array.isArray(parsed)
+    : typeof parsed === "object" && !Array.isArray(parsed);
+  if (!valid) {
+    console.error(`[dr-map] Attribute "${name}" must be a JSON ${shape}.`);
+    return undefined;
+  }
+  return parsed as T;
 }
 
 function parseSize(value: string | null): SizeAttribute {
@@ -189,6 +212,8 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
 
     return {
       "aria-label": this.getAttribute("aria-label") ?? undefined,
+      theme: this.getAttribute("theme") === "dark" ? "dark" : undefined,
+      palette: (this.getAttribute("palette") as PaletteName | null) ?? undefined,
       width: parseSize(width),
       height: parseSize(height),
       selectionMode: parseSelectionMode(this.getAttribute("selection-mode")),
@@ -200,8 +225,8 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
       ),
       drillDown: parseBoolean(this.getAttribute("drill-down")),
       focusedProvince: this.hasAttribute("focused-province") ? this.getAttribute("focused-province") as ProvinceId || null : undefined,
-      municipalityData: parseJson<MunicipalityData>(this.getAttribute("municipality-data")),
-      municipalityMessages: parseJson<Partial<MunicipalityMessages>>(this.getAttribute("municipality-messages")),
+      municipalityData: parseJsonAttribute<MunicipalityData>(this, "municipality-data", "object"),
+      municipalityMessages: parseJsonAttribute<Partial<MunicipalityMessages>>(this, "municipality-messages", "object"),
       enableZoom: parseBoolean(this.getAttribute("enable-zoom")),
       showZoomControls: parseBoolean(this.getAttribute("show-zoom-controls")),
       animated: parseBoolean(this.getAttribute("animated")),
@@ -215,19 +240,13 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
       colorScale: colorScale
         ? colorScale.split(",").map((entry) => entry.trim())
         : undefined,
-      disabledProvinces: parseJson<ProvinceId[]>(
-        this.getAttribute("disabled-provinces"),
-      ),
-      selectedProvinces: parseJson<ProvinceId[]>(
-        this.getAttribute("selected-provinces"),
-      ),
-      defaultSelectedProvinces: parseJson<ProvinceId[]>(
-        this.getAttribute("default-selected-provinces"),
-      ),
-      data: parseJson<ProvinceData>(this.getAttribute("data")),
-      markers: parseJson<MapMarker[]>(this.getAttribute("markers")),
-      colors: parseJson<MapColors>(this.getAttribute("colors")),
-      messages: parseJson<Partial<MapMessages>>(this.getAttribute("messages")),
+      disabledProvinces: parseJsonAttribute<ProvinceId[]>(this, "disabled-provinces", "array"),
+      selectedProvinces: parseJsonAttribute<ProvinceId[]>(this, "selected-provinces", "array"),
+      defaultSelectedProvinces: parseJsonAttribute<ProvinceId[]>(this, "default-selected-provinces", "array"),
+      data: parseJsonAttribute<ProvinceData>(this, "data", "object"),
+      markers: parseJsonAttribute<MapMarker[]>(this, "markers", "array"),
+      colors: parseJsonAttribute<MapColors>(this, "colors", "object"),
+      messages: parseJsonAttribute<Partial<MapMessages>>(this, "messages", "object"),
     };
   }
 
@@ -240,7 +259,7 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
       try {
         const source = combined.territorySource ?? JSON.parse(attributeSource ?? 'null');
         parseTerritoryGeoJson(source);
-        const data = combined.territoryData ?? parseJson<MunicipalityData>(this.getAttribute('territory-data'));
+        const data = combined.territoryData ?? parseJsonAttribute<MunicipalityData>(this, "territory-data", "object");
         const attribution = combined.territoryAttribution ?? this.getAttribute('territory-attribution') ?? 'Application-owned geometry';
         this.root.render(createElement(GeoJsonTerritoryMap, { source, data, attribution,
           onTerritoryClick: event => emitEvent(this, 'territoryclick', event) }));
