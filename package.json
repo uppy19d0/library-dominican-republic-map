@@ -45,7 +45,7 @@
     "./dist/element.cjs"
   ],
   "scripts": {
-    "build": "tsup && node scripts/copy-css.js && node scripts/verify-ssr.mjs && node scripts/build-preview.mjs",
+    "build": "tsup && tsc -p tsconfig.dts.json && node scripts/copy-css.js && node scripts/verify-ssr.mjs && node scripts/build-preview.mjs",
     "dev": "tsup --watch",
     "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
