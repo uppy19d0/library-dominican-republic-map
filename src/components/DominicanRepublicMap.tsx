@@ -1,4 +1,5 @@
 import { ProvinceMunicipalityMap } from './ProvinceMunicipalityMap';
+import { resolvePalette } from '../utils/palettes';
 import {
   useCallback,
   useId,
@@ -271,6 +272,7 @@ export function DominicanRepublicMap({
   onPopupClose,
   getProvinceStyle,
   theme = "light",
+  palette,
 }: DominicanRepublicMapProps) {
   const [uncontrolledFocusedProvince, setUncontrolledFocusedProvince] = useState<Province | null>(null);
   const focusedProvince = focusedProvinceId === undefined ? uncontrolledFocusedProvince
@@ -313,9 +315,10 @@ export function DominicanRepublicMap({
   const isDark = theme === "dark";
   const scale = colorScale?.length
     ? colorScale
-    : isDark
-      ? ["#0e2a3a", "#115e75", "#0e9bb0", "#22d3ee", "#a5f3fc"]
-      : ["#dbeafe", "#93c5fd", "#3b82f6", "#1d4ed8", "#1e3a8a"];
+    : resolvePalette(palette) ??
+      (isDark
+        ? ["#0e2a3a", "#115e75", "#0e9bb0", "#22d3ee", "#a5f3fc"]
+        : ["#dbeafe", "#93c5fd", "#3b82f6", "#1d4ed8", "#1e3a8a"]);
   const mergedZoomConfig = useMemo(
     () => mergeZoomConfig(zoomConfig),
     [zoomConfig],

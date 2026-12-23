@@ -1,5 +1,6 @@
 import { GeoJsonTerritoryMap } from './components/GeoJsonTerritoryMap';
 import { parseTerritoryGeoJson, type CustomTerritory } from './data/territory-geojson';
+import type { PaletteName } from './utils/palettes';
 import { createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { DominicanRepublicMap } from "./components/DominicanRepublicMap";
@@ -62,6 +63,7 @@ export interface DominicanRepublicMapElementEventMap {
 const OBSERVED_ATTRIBUTES = [
   "aria-label",
   "theme",
+  "palette",
   "width",
   "height",
   "selection-mode",
@@ -211,6 +213,7 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
     return {
       "aria-label": this.getAttribute("aria-label") ?? undefined,
       theme: this.getAttribute("theme") === "dark" ? "dark" : undefined,
+      palette: (this.getAttribute("palette") as PaletteName | null) ?? undefined,
       width: parseSize(width),
       height: parseSize(height),
       selectionMode: parseSelectionMode(this.getAttribute("selection-mode")),

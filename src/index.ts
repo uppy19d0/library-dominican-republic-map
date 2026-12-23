@@ -56,6 +56,9 @@ export type {
   ZoomState,
 } from "./types";
 
+export { MAP_PALETTES, colorByRegion, resolvePalette } from './utils/palettes';
+export type { PaletteName } from './utils/palettes';
+
 export { getProvinceBoundaries, getMissingProvinceBoundaries, MUNICIPALITY_BOUNDARY_SOURCE } from './data/municipalities';
 export type { MunicipalityBoundary } from './data/municipalities';
 

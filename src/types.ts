@@ -1,4 +1,5 @@
 import type { Municipality } from "dominican-republic-geodata";
+import type { PaletteName } from "./utils/palettes";
 import type {
   CSSProperties,
   FocusEvent,
@@ -214,6 +215,9 @@ export interface DominicanRepublicMapProps {
   /** Visual theme. `"dark"` switches the built-in palette to a dark preset via
    * CSS variables; override any variable with `colors` or your own CSS. */
   theme?: "light" | "dark";
+  /** Named built-in color scale (e.g. "amber", "teal") or a custom scale.
+   * Used for the choropleth when `colorScale` is not set. */
+  palette?: PaletteName | readonly string[];
   /** Custom class for the outer container */
   className?: string;
   /** Inline style for the outer container */
