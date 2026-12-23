@@ -11,7 +11,7 @@
 - Security: examples require Vite 6.4.6 or later (CVE-2026-140097) and the React example no longer exposes its dev server to the network. CI audits example dependencies.
 - Smaller npm package: source maps, demo files and images are no longer published.
 - Remove the duplicated standalone demo and an unused screenshot.
-- Add a native Flutter package in `flutter/` (`dominican_republic_map`) with selection modes, choropleth data, color overrides, markers and zoom. Its province data is generated from `src/data/provinces.json`; `node scripts/generate-flutter-data.mjs --check` guards against drift.
+- The Flutter package moved to its own repository; React Native gets a separate package too. `src/data/provinces.json` remains the source of their geometry.
 
 ## 1.4.2
 

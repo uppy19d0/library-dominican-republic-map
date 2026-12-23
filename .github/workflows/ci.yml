@@ -73,37 +73,3 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts
           npm audit --audit-level=high
-
-  flutter:
-    name: Validate Flutter package
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: '24.21.0'
-
-      - name: Verify generated Flutter data is current
-        run: node scripts/generate-flutter-data.mjs --check
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        working-directory: flutter
-        run: flutter pub get
-      - name: Analyze
-        working-directory: flutter
-        run: flutter analyze
-      - name: Test
-        working-directory: flutter
-        run: flutter test
