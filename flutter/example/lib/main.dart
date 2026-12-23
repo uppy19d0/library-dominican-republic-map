@@ -1,5 +1,5 @@
 import 'package:dominican_republic_map/dominican_republic_map.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -7,9 +7,14 @@ class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
+  Widget build(BuildContext context) => WidgetsApp(
+        color: const Color(0xFF2563EB),
         debugShowCheckedModeBanner: false,
-        home: ExamplePage(),
+        home: const ExamplePage(),
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (context, _, __) => builder(context),
+        ),
       );
 }
 
@@ -33,26 +38,27 @@ class _ExamplePageState extends State<ExamplePage> {
   @override
   Widget build(BuildContext context) {
     final names = _selected.map((id) => getProvince(id)?.name ?? id).join(', ');
-    return Scaffold(
-      appBar: AppBar(title: const Text('Dominican Republic Map')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Expanded(
-              child: DominicanRepublicMap(
-                selectionMode: SelectionMode.multiple,
-                selectedProvinces: _selected,
-                onSelectionChange: (value) => setState(() => _selected = value),
-                data: _data,
-                markers: const [
-                  MapMarker(id: 'sdq', x: 450, y: 340, label: 'Santo Domingo'),
-                ],
-              ),
+    return Container(
+      color: const Color(0xFFFFFFFF),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Expanded(
+            child: DominicanRepublicMap(
+              selectionMode: SelectionMode.multiple,
+              selectedProvinces: _selected,
+              onSelectionChange: (value) => setState(() => _selected = value),
+              data: _data,
+              markers: const [
+                MapMarker(id: 'sdq', x: 450, y: 340, label: 'Santo Domingo'),
+              ],
             ),
-            Text(names.isEmpty ? 'Tap a province' : names),
-          ],
-        ),
+          ),
+          Text(
+            names.isEmpty ? 'Tap a province' : names,
+            style: const TextStyle(color: Color(0xFF0F172A), fontSize: 16),
+          ),
+        ],
       ),
     );
   }

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:dominican_republic_map/dominican_republic_map.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_drawing/path_drawing.dart';
 
@@ -25,8 +25,9 @@ void main() {
     Province? tapped;
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Center(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
           child: SizedBox(
             width: size.width,
             height: size.height,
@@ -62,8 +63,9 @@ void main() {
     List<String>? selection;
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Center(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
           child: SizedBox(
             width: size.width,
             height: size.height,

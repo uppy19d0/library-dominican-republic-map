@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/widgets.dart';
 import 'package:path_drawing/path_drawing.dart';
 
 import 'colors.dart';
