@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
+- New `theme` prop (`"light" | "dark"`) on the React component and a `theme`
+  attribute on the web component. The palette lives entirely in CSS variables
+  with a dark preset; province, marker and municipality default fills/strokes
+  are theme-aware, so dark mode is readable out of the box. Developer colors
+  (`colors`, `defaultFill`, per-province `data[id].fill`, `colorScale`) always
+  win; usability and layout are unchanged.
+- Named palettes: `MAP_PALETTES` (blue, teal, green, amber, rose, purple,
+  indigo, slate) selectable via the new `palette` prop / attribute.
+- `colorByRegion(regionColors)` builds per-province fills from a region → color
+  map, using the `region` field of `PROVINCES`.
+- The zoom controls are grouped into one pill with hairline dividers.
+- Build: declarations are generated with `tsc` (the pinned TypeScript 7 is not
+  compatible with rollup-plugin-dts), so the package builds and publishes again.
 - Zoom buttons now zoom around the visible center instead of the top-left corner.
 - Panning is limited so the map can no longer be dragged out of view.
 - Keyboard tooltips and popups follow the province while zoomed and in custom-height containers.

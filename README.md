@@ -230,10 +230,37 @@ export class AppComponent {
 
 NgModule apps can add `CUSTOM_ELEMENTS_SCHEMA` to the module instead. See [docs/frameworks/angular.md](./docs/frameworks/angular.md).
 
+## Theming & colors
+
+Light by default; opt into dark, pick a named palette, or color by region. The
+developer always has the last word on colors (all or some provinces).
+
+```tsx
+// Dark theme + a named palette
+<DominicanRepublicMap theme="dark" palette="amber" data={data} />
+
+// One fixed color for the whole map
+<DominicanRepublicMap defaultFill="#eab308" />
+
+// Per province
+<DominicanRepublicMap data={{ "DO-25": { fill: "#ef4444" } }} />
+
+// By region (Cibao Norte, Ozama, …)
+import { colorByRegion } from "dominican-republic-map";
+<DominicanRepublicMap data={colorByRegion({ "Cibao Norte": "#2563eb", "Ozama": "#f59e0b" })} />
+```
+
+Web Component: `<dominican-republic-map theme="dark" palette="teal"></dominican-republic-map>`.
+Built-in palettes (`MAP_PALETTES`): `blue`, `teal`, `green`, `amber`, `rose`,
+`purple`, `indigo`, `slate`. Fine-tune any token with the `colors` prop or the
+`--rd-map-*` CSS variables (a `[data-theme="dark"]` preset is included).
+
 ## Common Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `theme` | `"light" \| "dark"` | `"light"` | Built-in light/dark palette (CSS variables) |
+| `palette` | `PaletteName \| string[]` | - | Named or custom choropleth scale |
 | `data` | `ProvinceData` | - | Values and styles per province |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior |
 | `selectedProvinces` | `ProvinceId[]` | - | Controlled selected provinces |
