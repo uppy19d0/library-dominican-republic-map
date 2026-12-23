@@ -36,9 +36,7 @@
     "NOTICE",
     "CHANGELOG.md",
     "SECURITY.md",
-    "CONTRIBUTING.md",
-    "CODE_OF_CONDUCT.md",
-    "docs"
+    "docs/**/*.md"
   ],
   "sideEffects": [
     "**/*.css",
@@ -56,7 +54,7 @@
     "example:vue": "npm --prefix examples/vue run dev",
     "example:svelte": "npm --prefix examples/svelte run dev",
     "example:vanilla": "npm --prefix examples/vanilla run dev",
-    "demo": "npx --yes serve examples/standalone -p 4173",
+    "demo": "npm run build && esbuild --servedir=docs/demo --serve=127.0.0.1:4173",
     "test:ssr": "node scripts/verify-ssr.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },

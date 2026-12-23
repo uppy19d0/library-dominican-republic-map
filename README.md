@@ -289,7 +289,6 @@ payload?.mainMunicipality.name; // Santo Domingo Este
 ```
 
 React and Web Component province events also include `municipalities` and `mainMunicipality`.
-```
 
 The React and Web Component entry points are safe to import during Node.js
 server rendering. Registering `<dr-map>` remains a browser-only operation.

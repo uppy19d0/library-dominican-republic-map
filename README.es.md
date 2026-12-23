@@ -304,18 +304,14 @@ npm --prefix examples/svelte install && npm run example:svelte
 npm --prefix examples/vanilla install && npm run example:vanilla
 ```
 
-### HTML standalone (sin build)
+### Demo HTML
 
 ```bash
+npm install
 npm run demo
-# o
-npx serve examples/standalone
 ```
 
-Archivo: [`examples/standalone/index.html`](./examples/standalone/index.html)  
-También en [`docs/demo/index.html`](./docs/demo/index.html).
-
-> `examples/basic/index.html` es un entry de **Vite + React**. No funciona abriéndolo como `file://`; usa el comando de abajo.
+Compila la librería y sirve [`docs/demo/index.html`](./docs/demo/index.html) en `http://127.0.0.1:4173`.
 
 ### Example React (Vite)
 
