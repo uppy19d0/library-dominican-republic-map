@@ -30,6 +30,23 @@ function midpoint(a: Point, b: Point): Point {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
+/**
+ * Keep the scaled map covering its container, so it can never be dragged out
+ * of view. At scale 1 the only valid offset is the origin.
+ */
+export function clampPan(
+  zoom: ZoomState,
+  width: number,
+  height: number,
+): ZoomState {
+  if (zoom.scale <= 1) return { ...zoom, x: 0, y: 0 };
+  return {
+    scale: zoom.scale,
+    x: clamp(zoom.x, width * (1 - zoom.scale), 0),
+    y: clamp(zoom.y, height * (1 - zoom.scale), 0),
+  };
+}
+
 export function useMapGestures({
   enabled,
   config,
@@ -63,11 +80,11 @@ export function useMapGestures({
 
   const commitZoom = useCallback(
     (next: ZoomState) => {
-      const normalized: ZoomState = {
-        scale: clamp(next.scale, config.minScale, config.maxScale),
-        x: next.x,
-        y: next.y,
-      };
+      const rect = containerRef.current?.getBoundingClientRect();
+      const scale = clamp(next.scale, config.minScale, config.maxScale);
+      const normalized: ZoomState = rect
+        ? clampPan({ ...next, scale }, rect.width, rect.height)
+        : { ...next, scale };
       if (normalized.scale <= 1.001) {
         normalized.scale = 1;
         normalized.x = 0;
@@ -88,13 +105,14 @@ export function useMapGestures({
         config.minScale,
         config.maxScale,
       );
-      if (!el || !center) {
+      if (!el) {
         commitZoom({ ...current, scale: nextScale });
         return;
       }
       const rect = el.getBoundingClientRect();
-      const cx = center.x - rect.left;
-      const cy = center.y - rect.top;
+      // The +/- buttons pass no point: zoom around the visible center.
+      const cx = center ? center.x - rect.left : rect.width / 2;
+      const cy = center ? center.y - rect.top : rect.height / 2;
       const ratio = nextScale / current.scale;
       commitZoom({
         scale: nextScale,

@@ -12,11 +12,11 @@ import {
 } from "react";
 import { getProvinceClickPayload } from "dominican-republic-geodata";
 import {
+  lookupProvince,
   MAP_HEIGHT,
   MAP_NAME_ES,
   MAP_VIEW_BOX,
   MAP_WIDTH,
-  PROVINCE_BY_ID,
   PROVINCES,
 } from "../data";
 import { mergeZoomConfig, useMapGestures } from "../hooks/useMapGestures";
@@ -40,6 +40,7 @@ const DEFAULT_STROKE = "#0f172a";
 const HOVER_FILL = "#60a5fa";
 const SELECTED_FILL = "#2563eb";
 const DISABLED_FILL = "#e2e8f0";
+const [VIEW_X, VIEW_Y] = MAP_VIEW_BOX.split(/\s+/).map(Number) as [number, number];
 const DEFAULT_MESSAGES = {
   closePopup: "Cerrar popup",
   zoomControls: "Zoom",
@@ -272,7 +273,7 @@ export function DominicanRepublicMap({
 }: DominicanRepublicMapProps) {
   const [uncontrolledFocusedProvince, setUncontrolledFocusedProvince] = useState<Province | null>(null);
   const focusedProvince = focusedProvinceId === undefined ? uncontrolledFocusedProvince
-    : focusedProvinceId === null ? null : PROVINCE_BY_ID[focusedProvinceId] ?? null;
+    : lookupProvince(focusedProvinceId) ?? null;
   const setFocusedProvince = useCallback((province: Province | null) => {
     if (focusedProvinceId === undefined) setUncontrolledFocusedProvince(province);
     onFocusedProvinceChange?.(province?.id ?? null);
@@ -339,20 +340,26 @@ export function DominicanRepublicMap({
       if (!el) return { x: 0, y: 0 };
       const rect = el.getBoundingClientRect();
 
+      // Same math as preserveAspectRatio="xMidYMid meet" on the SVG.
+      const fit = Math.min(rect.width / MAP_WIDTH, rect.height / MAP_HEIGHT);
+      const left = (rect.width - MAP_WIDTH * fit) / 2 + (x - VIEW_X) * fit;
+      const top = (rect.height - MAP_HEIGHT * fit) / 2 + (y - VIEW_Y) * fit;
+
       return {
-        x: (x / MAP_WIDTH) * rect.width * zoomState.scale + zoomState.x,
-        y: (y / MAP_HEIGHT) * rect.height * zoomState.scale + zoomState.y,
+        x: left * zoomState.scale + zoomState.x,
+        y: top * zoomState.scale + zoomState.y,
       };
     },
     [containerRef, zoomState.scale, zoomState.x, zoomState.y],
   );
 
   const closePopup = useCallback(() => {
-    setPopup((current) => {
-      if (current) onPopupClose?.();
-      return null;
-    });
-  }, [onPopupClose]);
+    // Notify outside the state updater: updaters must be pure and run twice in
+    // StrictMode, which used to emit onPopupClose twice.
+    if (!popup) return;
+    setPopup(null);
+    onPopupClose?.();
+  }, [onPopupClose, popup]);
 
   const openPopup = useCallback(
     (
@@ -475,9 +482,7 @@ export function DominicanRepublicMap({
       marker: MapMarker,
       nativeEvent: ReactPointerEvent | KeyboardEvent | MouseEvent,
     ) => {
-      const province = marker.provinceId
-        ? PROVINCE_BY_ID[marker.provinceId]
-        : undefined;
+      const province = lookupProvince(marker.provinceId);
 
       openPopup(
         {
@@ -638,13 +643,10 @@ export function DominicanRepublicMap({
                 onFocus={(event) => {
                   if (disabled) return;
                   setHoveredId(province.id);
-                  const el = containerRef.current;
-                  if (el && showTooltip) {
-                    const rect = el.getBoundingClientRect();
+                  if (showTooltip) {
                     setTooltip({
                       province,
-                      x: rect.width * (province.labelX / MAP_WIDTH),
-                      y: rect.height * (province.labelY / MAP_HEIGHT),
+                      ...mapPointToContainerPoint(province.labelX, province.labelY),
                     });
                   }
                   onProvinceEnter?.(createProvinceEvent(province, provinceData, event));

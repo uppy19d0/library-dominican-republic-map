@@ -19,6 +19,14 @@ export const REGIONS = Array.from(
   new Set(PROVINCES.map((province) => province.region)),
 ).sort();
 
+/** Own-property lookup for ids that come from callers (attributes, JSON). */
+export function lookupProvince(id: unknown): Province | undefined {
+  return typeof id === "string" &&
+    Object.prototype.hasOwnProperty.call(PROVINCE_BY_ID, id)
+    ? PROVINCE_BY_ID[id as ProvinceId]
+    : undefined;
+}
+
 export function getProvince(id: ProvinceId): Province {
   return PROVINCE_BY_ID[id];
 }

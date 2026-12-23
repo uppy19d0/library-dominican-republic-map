@@ -79,9 +79,8 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
           .map((c) => c + c)
           .join("")
       : normalized;
-  if (full.length !== 6) return null;
+  if (!/^[0-9a-f]{6}$/i.test(full)) return null;
   const num = Number.parseInt(full, 16);
-  if (Number.isNaN(num)) return null;
   return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
 }
 
