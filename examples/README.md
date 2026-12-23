@@ -5,6 +5,7 @@
 - [`vue`](./vue): Vue 3 + `<dr-map>`
 - [`svelte`](./svelte): Svelte + `<dr-map>`
 - [`angular`](./angular): guía rápida para Angular + `<dr-map>`
+- [`flutter`](../flutter/example): app Flutter nativa con el paquete `dominican_republic_map`
 
 ## Visual demos
 
