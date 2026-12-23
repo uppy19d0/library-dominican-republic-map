@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a native Flutter package in `flutter/` (`dominican_republic_map`) with selection modes, choropleth data, color overrides, markers and zoom. Its province data is generated from `src/data/provinces.json`; `node scripts/generate-flutter-data.mjs --check` guards against drift.
+
 ## 1.4.2
 
 - Preserve Web Component auto-registration when a bundler tree-shakes an element-only import.
