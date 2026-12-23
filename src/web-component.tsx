@@ -61,6 +61,7 @@ export interface DominicanRepublicMapElementEventMap {
 
 const OBSERVED_ATTRIBUTES = [
   "aria-label",
+  "theme",
   "width",
   "height",
   "selection-mode",
@@ -209,6 +210,7 @@ export class DominicanRepublicMapElement extends HTMLElementBase {
 
     return {
       "aria-label": this.getAttribute("aria-label") ?? undefined,
+      theme: this.getAttribute("theme") === "dark" ? "dark" : undefined,
       width: parseSize(width),
       height: parseSize(height),
       selectionMode: parseSelectionMode(this.getAttribute("selection-mode")),

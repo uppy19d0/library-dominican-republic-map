@@ -211,6 +211,9 @@ export interface ZoomConfig {
 export type SelectionMode = "none" | "single" | "multiple";
 
 export interface DominicanRepublicMapProps {
+  /** Visual theme. `"dark"` switches the built-in palette to a dark preset via
+   * CSS variables; override any variable with `colors` or your own CSS. */
+  theme?: "light" | "dark";
   /** Custom class for the outer container */
   className?: string;
   /** Inline style for the outer container */

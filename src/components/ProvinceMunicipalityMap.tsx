@@ -8,10 +8,11 @@ const defaults: MunicipalityMessages = {
   list: 'Lista de municipios', boundaries: 'Límites municipales', missing: 'Sin polígono en esta fuente', selected: 'Municipio seleccionado',
 };
 
-export function ProvinceMunicipalityMap({ province, onBack, onMunicipalityClick, data = {}, messages, colors }: {
+export function ProvinceMunicipalityMap({ province, onBack, onMunicipalityClick, data = {}, messages, colors, theme = "light" }: {
   province: Province; onBack: () => void; onMunicipalityClick?: (event: MunicipalityEvent) => void;
-  data?: MunicipalityData; messages?: Partial<MunicipalityMessages>; colors?: MapColors;
+  data?: MunicipalityData; messages?: Partial<MunicipalityMessages>; colors?: MapColors; theme?: "light" | "dark";
 }) {
+  const isDark = theme === "dark";
   const [selected, setSelected] = useState<string | null>(null);
   const text = { ...defaults, ...messages };
   const boundaries = getProvinceBoundaries(province.id);
@@ -24,7 +25,7 @@ export function ProvinceMunicipalityMap({ province, onBack, onMunicipalityClick,
     if (!municipality) return;
     setSelected(id); onMunicipalityClick?.({ municipality, province, data: data[id], nativeEvent });
   };
-  return <section className="rd-map__municipality-detail" aria-label={`${text.boundaries}: ${province.name}`} style={{ "--rd-map-detail-hover": colors?.hoverFill ?? "#93c5fd", "--rd-map-detail-selected": colors?.selectedFill ?? "#1d4ed8" } as CSSProperties}>
+  return <section className="rd-map__municipality-detail" aria-label={`${text.boundaries}: ${province.name}`} style={{ "--rd-map-detail-hover": colors?.hoverFill ?? (isDark ? "#1c2e45" : "#93c5fd"), "--rd-map-detail-selected": colors?.selectedFill ?? (isDark ? "#22d3ee" : "#1d4ed8") } as CSSProperties}>
     <div className="rd-map__municipality-header">
       <button className="rd-map__back" type="button" onClick={onBack}>{text.back}</button>
       <h2>{province.name}</h2>
@@ -36,8 +37,8 @@ export function ProvinceMunicipalityMap({ province, onBack, onMunicipalityClick,
         {boundaries.map(boundary => <path key={boundary.id} d={boundary.path} fillRule="evenodd"
           className="rd-map__municipality" role="button" tabIndex={0}
           aria-label={`${boundary.name}${data[boundary.id]?.value != null ? `: ${data[boundary.id].value}` : ''}`} aria-pressed={selected === boundary.id}
-          fill={selected === boundary.id ? data[boundary.id]?.selectedFill ?? colors?.selectedFill ?? '#1d4ed8' : data[boundary.id]?.fill ?? colors?.defaultFill ?? '#dbeafe'}
-          stroke={colors?.defaultStroke ?? '#334155'} strokeWidth={1} vectorEffect="non-scaling-stroke"
+          fill={selected === boundary.id ? data[boundary.id]?.selectedFill ?? colors?.selectedFill ?? (isDark ? '#22d3ee' : '#1d4ed8') : data[boundary.id]?.fill ?? colors?.defaultFill ?? (isDark ? '#223247' : '#dbeafe')}
+          stroke={colors?.defaultStroke ?? (isDark ? '#0b1220' : '#334155')} strokeWidth={1} vectorEffect="non-scaling-stroke"
           onClick={event => activate(boundary.id, event)}
           onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(boundary.id, event); } }}>
           <title>{boundary.name}</title>
