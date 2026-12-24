@@ -6,6 +6,8 @@
 
 Language: English | [Espanol](./README.es.md)
 
+![Demo](https://raw.githubusercontent.com/uppy19d0/library-dominican-republic-map/main/assets/demo.gif)
+
 Interactive, touch-friendly SVG map of the **Dominican Republic**. It includes all 32 provinces, selection, choropleth colors, markers, wheel and pinch zoom, pan, tooltips, keyboard support, popups, and production-ready styles.
 
 Created by [Luis Aneuris Tavarez De Jesus](https://www.ltavarez.me/).
