@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Add the demo GIF to the README (shown on npm).
+
 ## 1.5.0
 
 - New `theme` prop (`"light" | "dark"`) on the React component and a `theme`
